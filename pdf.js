@@ -14,11 +14,12 @@ export async function generatePdf(d){
  function rule(x,y,x2,y2){page.drawLine({start:{x,y:height-y},end:{x:x2,y:height-y2},thickness:.55,color:line});}
  function box(x,y,w,h,r=3){page.drawSvgPath(`M ${r} 0 H ${w-r} Q ${w} 0 ${w} ${r} V ${h-r} Q ${w} ${h} ${w-r} ${h} H ${r} Q 0 ${h} 0 ${h-r} V ${r} Q 0 0 ${r} 0 Z`,{x,y:height-y,borderWidth:.6,borderColor:line,color:rgb(1,1,1)});}
  const qr=globalThis.qrcode(0,'M');qr.addData(d.receipt,'Numeric');qr.make();
- function heading(){textBands.push([flowOffset+185,flowOffset+206.4]);page.drawImage(logo,{x:26.4,y:height-26.4-180,width:124.8,height:180});page.drawImage(recuHeading,{x:296,y:height-49,width:45,height:21});text('N° '+d.receipt,297.04,59.08002,10.5,font,gray);page.drawImage(payeHeading,{x:296,y:height-96,width:37,height:18});
+ function heading(){textBands.push([flowOffset+185,flowOffset+206.4]);page.drawImage(logo,{x:26.4,y:height-26.4-180,width:124.8,height:180});page.drawImage(recuHeading,{x:305,y:height-49,width:45,height:21});text('N° '+d.receipt,305,59.08002,10.5,font,gray);page.drawImage(payeHeading,{x:305,y:height-96,width:37,height:18});
  const n=qr.getModuleCount(),cell=55/n;for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(qr.isDark(r,c))page.drawRectangle({x:444+c*cell,y:height-37.5-(r+1)*cell,width:cell+.005,height:cell+.005,color:black});
- ['Mode de paiement : Espèces',`Date de paiement : ${d.paid}`,`Date d’émission ${d.issued}`,`Montant total : ${amount(d.total)} FCFA`,`Montant reçu : ${amount(d.total)} FCFA`,'Monnaie : 0 FCFA'].forEach((s,i)=>text(s,298.5,119+i*18,10.5,font,gray));
+ ['Mode de paiement : Espèces',`Date de paiement : ${d.paid}`,`Date d’émission ${d.issued}`,`Montant total : ${amount(d.total)} FCFA`,`Montant reçu : ${amount(d.total)} FCFA`,'Monnaie : 0 FCFA'].forEach((s,i)=>text(s,305,119+i*18,10.5,font,gray));
  }
- const left=[['Nom & Prenom : ',d.name],['ISN & Sexe: ',`${d.isn} / ${d.sex}`],['Age [Année / mois / jours ] : ',`${d.age} ans/ ${d.months} mois / ${d.days} jour (s)`]];
+ const ageText=[[d.age,'ans'],[d.months,'mois'],[d.days,'jours']].filter(([n])=>Number(n)>0).map(([n,u])=>`${n} ${u}`).join(' ')||'0 jour';
+ const left=[['Nom et Prénom(s) : ',d.name],['N°Dossier & Sexe: ',`${d.isn} / ${d.sex}`],['Âge : ',ageText]];
  const right=[['Service : ','LABORATOIRE'],['Enregistré par : ',d.registrar],['Encaissé par : ',d.cashier]];
  function fieldRows(fields,max){return fields.map(([label,value])=>{
    const available=label.startsWith('Age [')?max+8.25:max;
@@ -36,7 +37,7 @@ export async function generatePdf(d){
  // Balance the two frames using the agents' text width, within the reference proportions.
  const infoTop=240.58002;
  const agentTextWidth=Math.max(...right.map(([label,value])=>font.widthOfTextAtSize(label+value,10.5)));
- const agentWidth=agentTextWidth<=195.75?230.25:Math.min(272.25,Math.max(240.75,agentTextWidth+29.5));
+ const agentWidth=312;
  const patientWidth=533.25-agentWidth,agentX=28.5+patientWidth+6;
  const a=fieldRows(left,patientWidth-19.5),b=fieldRows(right,agentWidth-19.5),infoHeight=Math.max(61.5,...[a,b].map(fields=>fields.reduce((h,f)=>h+f.lines.length*15+3,7.5)));
  function info(){box(28.5,infoTop,patientWidth,infoHeight);box(agentX,infoTop,agentWidth,infoHeight);for(const [fields,x]of [[a,38.25],[b,agentX+9.75]]){let y=254.83002;for(const f of fields){for(const line of f.lines){for(const run of line){
@@ -52,7 +53,7 @@ export async function generatePdf(d){
  }
  function rowHeight(item){return Math.max(36,prestationLines(item).length*15+6);}
  function table(rows,top){let y=top+36;const hs=rows.map(rowHeight);const bottom=y+hs.reduce((s,h)=>s+h,0);box(cols[0],top,539.25,bottom-top,7.5);for(let i=1;i<cols.length-1;i++)rule(cols[i],top,cols[i],bottom);page.drawPage(tableHeader,{x:28.5,y:height-top-36,width:539.25,height:36});textBands.push([flowOffset+top,flowOffset+top+36]);rule(cols[0],y,cols[6],y);
- rows.forEach((item,j)=>{const h=hs[j],lines=prestationLines(item);let orderSize=Math.min(9.75,80/font.widthOfTextAtSize(d.order,1));if(orderSize<6.4)throw Error('Le numéro d’ordre est trop long.');text(d.order,40,y+h/2+3.5,orderSize);lines.forEach((s,k)=>text(s,141.515625,y+(h-lines.length*15)/2+10.5+k*15,9.75));text(amount(item.price)+' FCFA',298.078125,y+h/2+3.5,9.75);text('1',373.04297,y+h/2+3.5,9.75);text('Aucune',409.79297,y+h/2+3.5,9.75);text(amount(item.price)+' FCFA',486.80859,y+h/2+3.5,9.75);y+=h;if(j<rows.length-1)rule(cols[0],y,cols[6],y);});}
+ rows.forEach((item,j)=>{const h=hs[j],lines=prestationLines(item);let orderSize=Math.min(9.75,80/font.widthOfTextAtSize(d.order,1));if(orderSize<6.4)throw Error('Le numéro d’ordre est trop long.');text(d.order,40,y+h/2+3.5,orderSize);lines.forEach((s,k)=>text(s,141.515625,y+(h-lines.length*15)/2+10.5+k*15,9.75));text(amount(item.price)+' XOF',298.078125,y+h/2+3.5,9.75);text('1',373.04297,y+h/2+3.5,9.75);text('Aucune',409.79297,y+h/2+3.5,9.75);text(amount(item.price)+' XOF',486.80859,y+h/2+3.5,9.75);y+=h;if(j<rows.length-1)rule(cols[0],y,cols[6],y);});}
  // The reference prints two identical copies in a continuous flow, not two scaled receipts.
  const top=infoTop+infoHeight+12;
  const bottom=top+36+d.items.reduce((sum,item)=>sum+rowHeight(item),0);
@@ -75,5 +76,5 @@ export async function generatePdf(d){
    target.pushOperators(PDFLib.pushGraphicsState(),PDFLib.rectangle(0,841-margin-sliceHeight,width,sliceHeight),PDFLib.clip(),PDFLib.endPath());
    target.drawPage(slice,{x:0,y:841-margin-height+start,width,height});target.pushOperators(PDFLib.popGraphicsState());start=end;
  }
- output.setTitle('Reçu '+d.receipt);output.setCreator('RECULABO');return output.save();
+ output.setTitle('Reçu '+d.receipt);output.setCreator('LABORECU');return output.save();
 }
