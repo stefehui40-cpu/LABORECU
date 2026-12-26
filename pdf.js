@@ -34,10 +34,10 @@ export async function generatePdf(d){
    }
    return {lines};
  });}
- // Balance the two frames using the agents' text width, within the reference proportions.
+ // Long patient names use two balanced frames, as in the reference.
  const infoTop=240.58002;
- const agentTextWidth=Math.max(...right.map(([label,value])=>font.widthOfTextAtSize(label+value,10.5)));
- const agentWidth=312;
+ const longName=font.widthOfTextAtSize(left[0].join(''),10.5)>201.75;
+ const agentWidth=longName?264.75:312;
  const patientWidth=533.25-agentWidth,agentX=28.5+patientWidth+6;
  const a=fieldRows(left,patientWidth-19.5),b=fieldRows(right,agentWidth-19.5),infoHeight=Math.max(61.5,...[a,b].map(fields=>fields.reduce((h,f)=>h+f.lines.length*15+3,7.5)));
  function info(){box(28.5,infoTop,patientWidth,infoHeight);box(agentX,infoTop,agentWidth,infoHeight);for(const [fields,x]of [[a,38.25],[b,agentX+9.75]]){let y=254.83002;for(const f of fields){for(const line of f.lines){for(const run of line){
