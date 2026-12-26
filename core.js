@@ -1,6 +1,7 @@
 export const CATALOG=[
  ['nfs','GOP_NUMÉRATION FORMULE SANGUINE (NFS)',4500],
  ['rhesus','GROUPE-RHESUS/PGOP',4500],['goutte','GOUTE EPAISSE/PGOP',3000],
+ ['plasmodium','GOP_RECHERCHE DU PLASMODIUM (GE/FS)',3000],
  ['crp','GOP_C-RÉACTIVE PROTÉINE (CRP)',6000],['uree','UREE/PGOP',1500],
  ['creatinine','CREATIMINE/GOP',1500],['glycemie','GLYCÉMIE/GOP',1500],
  ['asat','GOP_ASAT (TGO) TRANSAMINASES',3750],['alat','GOP_ALAT (TGP) TRANSAMINASES',3750],
@@ -9,10 +10,10 @@ export const CATALOG=[
  ['bilirubine-totale','GOP_BILIRUBINE TOTALE',3750],
  ['bilirubine-conjuguee','GOP_BILIRUBINE CONJUGUÉE',3750],
  ['protidemie','PROTIDÉMIE',3000],
- ['ionogramme-urinaire','GOP_IONOGRAMME URINAIRE (NA+, K+, CL-)',5250],
+ ['ionogramme-urinaire','GOP_IONOGRAMME SANGUIN (SODIUM + POTASSIUM + CHLORURE)',5250],
  ['calcemie','GOP_CALCÉMIE (CALCIUM)',3000],
  ['electrophorese','GOP_ELECTROPHORÈSE HÉMOGLOBINE',12000],
- ['fibrinemie','FIBRINEMIE (FIBRINOGÈNE)',3000]
+ ['fibrinemie','GOP_FIBRINOGÈNE (FIBRINÉMIE)',3750]
 ].map(([id,label,price])=>({id,label,price}));
 export const REGISTRARS=['KOUAME AFFOUE SABINE','ALLEGBE ARDON RUBEN BORIS JOSE','BOH KANGRO','KPAZAI ROCK FELLER','AGRE OHIE JEAN FERLUS'];
 export const CASHIERS=['AKA OI AKA LAURENT','KOFFI FRANCOISE AMLAN','KOUADIO EPSE ANZIAN YAH TEMA REBECCA','AGBO FLORENCE'];

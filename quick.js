@@ -1,6 +1,6 @@
-import {completeNumber} from './core.js?v=16';
-export const ABBREVIATIONS={NFS:'nfs',GRH:'rhesus',GE:'goutte',CRP:'crp',UREE:'uree',CREA:'creatinine',GLY:'glycemie',TGO:'asat',TGP:'alat',TP:'tp',TCA:'tca',LCR:'calcium',PCT:'pct',BT:'bilirubine-totale',BC:'bilirubine-conjuguee',PRO:'protidemie',IONO:'ionogramme-urinaire',CAL:'calcemie',ELHB:'electrophorese',FIBRI:'fibrinemie'};
-const aliases={...ABBREVIATIONS,ASAT:'asat',ALAT:'alat',GLYCEMIE:'glycemie',CREATININE:'creatinine',CREATIMINE:'creatinine',PROTIDEMIE:'protidemie',CALCEMIE:'calcemie'};
+import {completeNumber} from './core.js?v=30';
+export const ABBREVIATIONS={NFS:'nfs',GRH:'rhesus',GE:'goutte',PLAS:'plasmodium',CRP:'crp',UREE:'uree',CREAT:'creatinine',GLY:'glycemie',TGO:'asat',TGP:'alat',TP:'tp',TCA:'tca',LCR:'calcium',PCT:'pct',BT:'bilirubine-totale',BC:'bilirubine-conjuguee',PRO:'protidemie',IONO:'ionogramme-urinaire',CAL:'calcemie',ELHB:'electrophorese',FIBRI:'fibrinemie'};
+const aliases={...ABBREVIATIONS,CREA:'creatinine',ASAT:'asat',ALAT:'alat',GLYCEMIE:'glycemie',CREATININE:'creatinine',CREATIMINE:'creatinine',PROTIDEMIE:'protidemie',CALCEMIE:'calcemie'};
 export function parseQuick(message,now=new Date()){
  const tokens=String(message).normalize('NFD').replace(/\p{M}/gu,'').toUpperCase().match(/[A-Z]+|\d+/g)||[];
  const first=tokens.findIndex(t=>/^\d+$/.test(t));
