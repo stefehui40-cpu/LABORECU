@@ -1,4 +1,4 @@
-import {amount} from './core.js?v=33';
+import {amount} from './core.js?v=34';
 export async function generatePdf(d){
  const {PDFDocument,StandardFonts,rgb}=globalThis.PDFLib;
  const doc=await PDFDocument.create();doc.registerFontkit(globalThis.fontkit);
