@@ -28,9 +28,9 @@ export function receiptData(input,now=new Date()){
  d.age=Number(d.age);d.months=Number(d.months||0);d.days=Number(d.days||0);
  if(!Number.isInteger(d.age)||d.age<0||d.age>120||!Number.isInteger(d.months)||d.months<0||d.months>11||!Number.isInteger(d.days)||d.days<0||d.days>30)throw Error('Vérifiez l’âge du patient.');
  if(!['F','M'].includes(d.sex))throw Error('Choisissez le sexe.');
- if(!Array.isArray(d.items)||!d.items.length||d.items.length>CATALOG.length)throw Error(`Choisissez de 1 à ${CATALOG.length} prestations.`);
+ if(!Array.isArray(d.items)||!d.items.length||d.items.length>100)throw Error('Choisissez de 1 à 100 prestations.');
  if(new Set(d.items).size!==d.items.length)throw Error('Une prestation ne peut figurer qu’une seule fois sur le reçu.');
- d.items=d.items.map(id=>{const item=CATALOG.find(x=>x.id===id);if(!item)throw Error('Sélectionnez une prestation pour chaque ligne.');return item;});
+ d.items=d.items.map(id=>{if(id&&typeof id==='object'&&id.custom===true){const label=String(id.label||'').trim().toLocaleUpperCase('fr');const price=Number(id.price);if(!label||label.length>180||String(id.price).trim()===''||!Number.isSafeInteger(price)||price<0||price>9999999)throw Error('Prestation manuelle : renseignez un libellé (180 caractères maximum) et un prix entier entre 0 et 9 999 999 FCFA.');return {custom:true,label,price};}const item=CATALOG.find(x=>x.id===id);if(!item)throw Error('Sélectionnez une prestation pour chaque ligne.');return item;});
  d.total=d.items.reduce((sum,p)=>sum+p.price,0);d.receipt=completeNumber(d.receipt,now);d.order='LAB'+completeNumber(d.order,now);
  d.paid=stamp(now);d.issued=stamp(new Date(now.getTime()+53000));return d;
 }
