@@ -1,6 +1,6 @@
-import {CATALOG,REGISTRARS,CASHIERS,amount,receiptData} from './core.js?v=32';
-import {parseQuick,ABBREVIATIONS} from './quick.js?v=32';
-async function generatePdf(data){const module=await import('./pdf.js?v=32');return module.generatePdf(data);}
+import {CATALOG,REGISTRARS,CASHIERS,amount,receiptData} from './core.js?v=33';
+import {parseQuick,ABBREVIATIONS} from './quick.js?v=33';
+async function generatePdf(data){const module=await import('./pdf.js?v=33');return module.generatePdf(data);}
 const $=id=>document.getElementById(id);let file,url,lastInput;
 const fields=['name','isn','sex','age','months','days','receipt','order','registrar','cashier'];
 function selected(){return new Set([...document.querySelectorAll('.item select')].map(s=>s.value).filter(Boolean));}
@@ -25,4 +25,4 @@ $('edit').onclick=()=>{if(!lastInput)return;const saved=lastInput;discard();for(
 $('form').onsubmit=async e=>{e.preventDefault();$('error').hidden=true;$('generate').disabled=true;try{const input=Object.fromEntries(['name','isn','sex','age','months','days','receipt','order','registrar','cashier'].map(k=>[k,$(k).value]));input.items=collectItems();const d=receiptData(input);const bytes=await generatePdf(d);discard();lastInput={...input,receipt:d.receipt,order:d.order.slice(3),items:[...input.items]};file=new File([bytes],`Recu_labo_${d.receipt}.pdf`,{type:'application/pdf'});url=URL.createObjectURL(file);$('open').href=url;$('download').href=url;$('download').download=file.name;$('result-title').textContent=`Reçu ${d.receipt} · ${amount(d.total)} FCFA`;$('result').hidden=false;$('form').reset();$('quick-status').textContent='';$('items').replaceChildren();add();for(const x of document.querySelectorAll('details'))x.open=false;$('result').focus();$('result').scrollIntoView({behavior:'smooth'});}catch(err){$('error').textContent=err.message;$('error').hidden=false;}finally{$('generate').disabled=false;}};
 $('share').onclick=async()=>{if(!file)return;try{if(navigator.canShare?.({files:[file]}))await navigator.share({files:[file],title:'Reçu laboratoire'});else $('share-status').textContent='Ouvrez ou téléchargez le PDF, puis utilisez le partage de votre téléphone.';}catch(e){if(e.name!=='AbortError')$('share-status').textContent='Partage indisponible. Utilisez le téléchargement.';}};
 window.addEventListener('pagehide',()=>{discard();$('form').reset();$('quick-status').textContent='';$('items').replaceChildren();add();});
-if('serviceWorker'in navigator){navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(async r=>{await r.update();await navigator.serviceWorker.ready;$('offline').textContent='Hors connexion disponible · v32';}).catch(()=>$('offline').textContent='Connexion requise · v32');}
+if('serviceWorker'in navigator){navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(async r=>{await r.update();await navigator.serviceWorker.ready;$('offline').textContent='Hors connexion disponible · v33';}).catch(()=>$('offline').textContent='Connexion requise · v33');}
