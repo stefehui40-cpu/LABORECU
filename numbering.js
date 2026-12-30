@@ -1,4 +1,4 @@
-import {stamp,completeNumber} from './core.js?v=34';
+import {stamp,completeNumber} from './core.js?v=35';
 const timestamp=now=>({date:stamp(now).slice(0,10)});
 const completeReceipt=completeNumber;
 export function allocate(state,value,now,random=Math.random){
